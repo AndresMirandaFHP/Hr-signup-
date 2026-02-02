@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Resources Appointment Sign-Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.05em;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            resize: vertical;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="language-toggle" onclick="toggleLanguage()">
+                <span id="langButtonText">Español</span>
+            </button>
+            <h1 id="headerTitle">Human Resources Appointment Sign-Up</h1>
+            <p id="headerSubtitle">Request to speak with a member of the Human Resources team</p>
+        </div>
+        
+        <div class="card">
+            <h2 id="formTitle">Employee Sign-Up</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="fullName" id="labelName">Full Name *</label>
+                    <input type="text" id="fullName" required data-placeholder-en="Enter your full name" data-placeholder-es="Ingrese su nombre completo" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="department" id="labelDepartment">Department *</label>
+                    <select id="department" required>
+                        <option value="" data-text-en="Select department..." data-text-es="Seleccione departamento...">Select department...</option>
+                        <option value="Assembly">Assembly</option>
+                        <option value="Drill Fill">Drill Fill</option>
+                        <option value="Injection Molding">Injection Molding</option>
+                        <option value="Extrusion">Extrusion</option>
+                        <option value="Warehouse">Warehouse</option>
+                        <option value="Quality">Quality</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Tooling">Tooling</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Engineering">Engineering</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="shift" id="labelShift">Shift *</label>
+                    <select id="shift" required>
+                        <option value="" data-text-en="Select shift..." data-text-es="Seleccione turno...">Select shift...</option>
+                        <option value="1st Shift">1st Shift</option>
+                        <option value="2nd Shift">2nd Shift</option>
+                        <option value="3rd Shift">3rd Shift</option>
+                        <option value="A Shift">A Shift</option>
+                        <option value="B Shift">B Shift</option>
+                        <option value="C Shift">C Shift</option>
+                        <option value="D Shift">D Shift</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reason" id="labelReason">Reason for Human Resources Visit *</label>
+                    <select id="reason" required>
+                        <option value="" data-text-en="Select a reason..." data-text-es="Seleccione una razón...">Select a reason...</option>
+                        <option value="Benefits & Insurance" data-text-en="Benefits & Insurance" data-text-es="Beneficios y Seguro">Benefits & Insurance</option>
+                        <option value="Payroll & Compensation" data-text-en="Payroll & Compensation" data-text-es="Nómina y Compensación">Payroll & Compensation</option>
+                        <option value="Time Off & Leave" data-text-en="Time Off & Leave" data-text-es="Tiempo Libre y Ausencias">Time Off & Leave</option>
+                        <option value="Performance & Development" data-text-en="Performance & Development" data-text-es="Desempeño y Desarrollo">Performance & Development</option>
+                        <option value="Workplace Concern" data-text-en="Workplace Concern" data-text-es="Inquietud Laboral">Workplace Concern</option>
+                        <option value="Policy Question" data-text-en="Policy Question" data-text-es="Pregunta sobre Políticas">Policy Question</option>
+                        <option value="Other" data-text-en="Other" data-text-es="Otro">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="otherReasonGroup" style="display: none;">
+                    <label for="otherReason" id="labelOtherReason">Please specify (Optional)</label>
+                    <textarea id="otherReason" rows="3" data-placeholder-en="Briefly describe your reason..." data-placeholder-es="Describa brevemente su razón..." placeholder="Briefly describe your reason..."></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn">Submit Request</button>
+                
+                <div class="success-message" id="successMessage">
+                    ✓ <span id="successText">Your request has been submitted successfully! A Human Resources team member will reach out to you soon.</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        let currentLang = 'en';
+        
+        const translations = {
+            en: {
+                headerTitle: 'Human Resources Appointment Sign-Up',
+                headerSubtitle: 'Request to speak with a member of the Human Resources team',
+                langButton: 'Español',
+                formTitle: 'Employee Sign-Up',
+                labelName: 'Full Name *',
+                labelDepartment: 'Department *',
+                labelShift: 'Shift *',
+                labelReason: 'Reason for Human Resources Visit *',
+                labelOtherReason: 'Please specify (Optional)',
+                submitBtn: 'Submit Request',
+                successText: 'Your request has been submitted successfully! A Human Resources team member will reach out to you soon.',
+                errorSubmit: 'Error submitting request. Please try again.'
+            },
+            es: {
+                headerTitle: 'Registro de Citas con Recursos Humanos',
+                headerSubtitle: 'Solicite hablar con un miembro del equipo de Recursos Humanos',
+                langButton: 'English',
+                formTitle: 'Registro de Empleados',
+                labelName: 'Nombre Completo *',
+                labelDepartment: 'Departamento *',
+                labelShift: 'Turno *',
+                labelReason: 'Razón para Visitar Recursos Humanos *',
+                labelOtherReason: 'Por favor especifique (Opcional)',
+                submitBtn: 'Enviar Solicitud',
+                successText: '¡Su solicitud ha sido enviada exitosamente! Un miembro del equipo de Recursos Humanos se pondrá en contacto con usted pronto.',
+                errorSubmit: 'Error al enviar la solicitud. Por favor, inténtelo de nuevo.'
+            }
+        };
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'es' : 'en';
+            updateLanguage();
+        }
+        
+        function updateLanguage() {
+            const t = translations[currentLang];
+            
+            // Update header
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+            document.getElementById('langButtonText').textContent = t.langButton;
+            
+            // Update form
+            document.getElementById('formTitle').textContent = t.formTitle;
+            document.getElementById('labelName').textContent = t.labelName;
+            document.getElementById('labelDepartment').textContent = t.labelDepartment;
+            document.getElementById('labelShift').textContent = t.labelShift;
+            document.getElementById('labelReason').textContent = t.labelReason;
+            document.getElementById('labelOtherReason').textContent = t.labelOtherReason;
+            document.getElementById('submitBtn').textContent = t.submitBtn;
+            document.getElementById('successText').textContent = t.successText;
+            
+            // Update placeholders
+            const nameInput = document.getElementById('fullName');
+            nameInput.placeholder = nameInput.getAttribute(`data-placeholder-${currentLang}`);
+            
+            const otherReasonInput = document.getElementById('otherReason');
+            otherReasonInput.placeholder = otherReasonInput.getAttribute(`data-placeholder-${currentLang}`);
+            
+            // Update select options
+            updateSelectOptions('department');
+            updateSelectOptions('reason');
+        }
+        
+        function updateSelectOptions(selectId) {
+            const select = document.getElementById(selectId);
+            const options = select.querySelectorAll('option');
+            options.forEach(option => {
+                const text = option.getAttribute(`data-text-${currentLang}`);
+                if (text) {
+                    option.textContent = text;
+                }
+            });
+        }
+        
+        // Show/hide "Other" text area based on reason selection
+        document.getElementById('reason').addEventListener('change', function() {
+            const otherReasonGroup = document.getElementById('otherReasonGroup');
+            if (this.value === 'Other') {
+                otherReasonGroup.style.display = 'block';
+            } else {
+                otherReasonGroup.style.display = 'none';
+                document.getElementById('otherReason').value = ''; // Clear the text area
+            }
+        });
+        
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            
+            const fullName = document.getElementById('fullName').value;
+            const department = document.getElementById('department').value;
+            const shift = document.getElementById('shift').value;
+            const reason = document.getElementById('reason').value;
+            const otherReason = document.getElementById('otherReason').value;
+            const timestamp = new Date().toISOString();
+            const id = Date.now().toString();
+            
+            const request = {
+                id,
+                fullName,
+                department,
+                shift,
+                reason,
+                otherReason: reason === 'Other' ? otherReason : '', // Only save if "Other" is selected
+                timestamp
+            };
+            
+            try {
+                // Get existing requests from localStorage
+                const existingRequests = JSON.parse(localStorage.getItem('hr_requests') || '[]');
+                
+                // Add new request
+                existingRequests.push(request);
+                
+                // Save back to localStorage
+                localStorage.setItem('hr_requests', JSON.stringify(existingRequests));
+                
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('signupForm').reset();
+                document.getElementById('otherReasonGroup').style.display = 'none'; // Hide the text area after submit
+                
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            } catch (error) {
+                alert(t.errorSubmit);
+            }
+        });
+    </script>
+</body>
+</html>
